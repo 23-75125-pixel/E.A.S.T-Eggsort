@@ -83,6 +83,12 @@ nav a:hover{background:var(--sky)}
 .hero-strip-unused{margin-top:48px;background:var(--yolk);color:#1d1700}
 .hero-strip .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;padding:16px 0;font-weight:600}
 
+/* featured advertisement video */
+.video-showcase{background:var(--shell);padding:clamp(48px,7vw,76px) 0}
+.video-showcase .video-frame{margin-top:26px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#071f21;box-shadow:0 18px 48px rgba(0,0,0,.16)}
+.video-showcase video{display:block;width:100%;height:auto;max-height:680px;aspect-ratio:16/9;object-fit:contain;background:#071f21}
+.video-showcase .video-caption{margin-top:12px;color:var(--ink-soft);font-size:.96rem}
+
 /* about */
 .about{max-width:820px}
 .about p{font-size:1.2rem;color:var(--ink-soft);max-width:68ch}
@@ -223,6 +229,7 @@ dialog::backdrop{background:rgba(5,25,27,.65)}
       <ul id="navList">
         <li><a href="#about">About Us</a></li>
         <li><a href="#mission">Mission &amp; Vision</a></li>
+        <li><a href="#advertisement">Advertisement</a></li>
         <li><a href="#activities">Activities &amp; Projects</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -250,6 +257,20 @@ dialog::backdrop{background:rgba(5,25,27,.65)}
       </div>
     </div>
   </div>
+
+  <section class="video-showcase" id="advertisement" aria-labelledby="advertisementTitle">
+    <div class="wrap">
+      <h2 id="advertisementTitle">Discover E.A.S.T Co.</h2>
+      <p class="lead" style="margin-top:14px">See how our team brings practical agricultural technology to life.</p>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" aria-label="E.A.S.T Co. 30-second advertisement">
+          <source src="./EASTCo-30s-landscape-Dylan-premium-v2.mp4" type="video/mp4">
+          Your browser does not support HTML5 video. Please use the video link below.
+        </video>
+      </div>
+      <p class="video-caption"><a href="./EASTCo-30s-landscape-Dylan-premium-v2.mp4" target="_blank" rel="noopener noreferrer">Open or download the E.A.S.T Co. advertisement</a></p>
+    </div>
+  </section>
 
   <section id="about">
     <div class="wrap about">
