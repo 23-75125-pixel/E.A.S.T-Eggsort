@@ -1,83 +1,163 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>404 - Page Not Found | E.A.S.T Co.</title>
-
-    <meta name="robots" content="noindex, follow">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            font-family: Arial, sans-serif;
-            background: #f5f7f2;
-            color: #243329;
-        }
-
-        .container {
-            max-width: 560px;
-            text-align: center;
-        }
-
-        .error-code {
-            font-size: clamp(90px, 20vw, 150px);
-            font-weight: 800;
-            color: #3b7a45;
-            line-height: 1;
-        }
-
-        h1 {
-            font-size: 30px;
-            margin: 20px 0 12px;
-        }
-
-        p {
-            color: #68756b;
-            line-height: 1.7;
-            margin-bottom: 28px;
-        }
-
-        a {
-            display: inline-block;
-            padding: 14px 28px;
-            border-radius: 8px;
-            background: #3b7a45;
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        a:hover {
-            background: #2d6036;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found | E.A.S.T Co.</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#244D3A">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #244D3A;
+    --forest-ink: #142B20;
+    --cream: #F7F6F0;
+    --charcoal: #292D29;
+    --muted: #636B63;
+    --egg: #E9CC83;
+    --line: rgba(36, 77, 58, .16);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 4vw, 44px);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    background: var(--cream);
+    color: var(--charcoal);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: var(--forest-ink);
+    text-decoration: none;
+    align-self: flex-start;
+  }
+  .masthead-logo {
+    display: block;
+    width: auto;
+    height: 56px;
+    mix-blend-mode: multiply;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(660px, 100%);
+    margin: clamp(48px, 10vh, 120px) auto;
+  }
+  .code {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: clamp(5rem, 15vw, 9rem);
+    font-weight: 500;
+    line-height: .9;
+    letter-spacing: -.06em;
+    color: var(--forest);
+  }
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 26px 0;
+    font-size: .66rem;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .rule::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--egg);
+    flex: none;
+  }
+  .rule::after {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: currentColor;
+    opacity: .4;
+  }
+  h1 {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: clamp(1.85rem, 4vw, 2.6rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    color: var(--forest-ink);
+    margin-bottom: 16px;
+  }
+  p {
+    max-width: 46ch;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    padding: 14px 22px;
+    background: var(--forest);
+    color: var(--cream);
+    font-size: .84rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-decoration: none;
+    transition: background .2s ease;
+  }
+  .home:hover { background: var(--forest-ink); }
+  .home svg { flex: none; }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: .67rem;
+    letter-spacing: .03em;
+    color: var(--muted);
+  }
+  footer .tagline { color: var(--forest); letter-spacing: .06em; }
+</style>
 </head>
-
 <body>
-    <main class="container">
-        <div class="error-code">404</div>
+  <a class="masthead" href="/" aria-label="E.A.S.T Co. home">
+    <img class="masthead-logo" src="/assets/logo-lockup.webp" alt="" width="98" height="56">
+  </a>
 
-        <h1>Page Not Found</h1>
+  <main>
+    <div class="code" aria-hidden="true">404</div>
+    <p class="rule">Page not found</p>
+    <h1>This page has left the coop.</h1>
+    <p>Sorry, the page you are looking for doesn't exist or may have been moved. Head back to the homepage to find our work.</p>
+    <a class="home" href="/">
+      Return to homepage
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3.5 12.5 8 8 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </main>
 
-        <p>
-            Sorry, the page you're looking for doesn't exist
-            or may have been moved.
-        </p>
-
-        <a href="/">Return to Homepage</a>
-    </main>
+  <footer>
+    <span>&copy; 2026 E.A.S.T Co. All rights reserved.</span>
+    <span class="tagline">Every egg has its place.</span>
+  </footer>
 </body>
 </html>
