@@ -733,8 +733,16 @@ body.menu-open{overflow:hidden}
   .about-grid{min-height:clamp(560px,78vw,720px)}
   .about-copy,.about .section-head{width:min(680px,86%)}
   .ad-grid{grid-template-columns:1fr}
-  .featured{min-height:clamp(680px,100vw,820px)}
-  .featured-body{width:min(680px,86%)}
+  .featured{display:block;min-height:0;padding:0;overflow:visible;background:var(--cream);color:var(--forest-ink)}
+  .featured-media{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9}
+  .featured-media img{height:100%;object-fit:cover;object-position:center}
+  .featured-body{width:100%;padding:26px 24px 30px;color:var(--forest-ink)}
+  .featured h3{color:var(--forest-ink)}
+  .featured-body > p{color:var(--muted)}
+  .feature-list{border-color:var(--line)}
+  .feature-list li{border-color:var(--line);color:var(--charcoal)}
+  .feature-list li span{color:var(--muted)}
+  .featured-body .text-link{color:var(--forest)}
   .rec-grid{grid-template-columns:1fr}
   .certificate{max-width:720px}
   .contact-grid{grid-template-columns:1fr}
@@ -756,9 +764,7 @@ body.menu-open{overflow:hidden}
   .about-copy,.about .section-head{width:100%}
   .about .section-head h2{font-size:clamp(2.5rem,11vw,3.35rem)}
   .about-figure figcaption{right:24px;bottom:20px;max-width:24ch}
-  .featured{min-height:820px;padding:28px 24px}
-  .featured-body{width:100%}
-  .projects .section-head{top:28px;left:24px;width:calc(100% - 48px)}
+  .projects .section-head{top:24px;left:24px;width:calc(100% - 48px)}
   .projects .section-head h2{font-size:clamp(2.5rem,11vw,3.35rem)}
   .hero-grid{min-height:640px;padding:28px 24px}
   .hero-grid::after{background:linear-gradient(90deg,rgba(12,28,20,.76),rgba(12,28,20,.2)),linear-gradient(0deg,rgba(12,28,20,.45),transparent 75%)}
