@@ -88,11 +88,15 @@ nav a:hover{background:var(--sky)}
 .video-showcase .video-frame{margin-top:26px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#071f21;box-shadow:0 18px 48px rgba(0,0,0,.16)}
 .video-showcase video{display:block;width:100%;height:auto;max-height:680px;aspect-ratio:16/9;object-fit:contain;background:#071f21}
 .video-showcase .video-caption{margin-top:12px;color:var(--ink-soft);font-size:.96rem}
+.video-showcase.pitch{background:var(--sky);border-top:1px solid var(--line)}
 
 /* about */
-.about{max-width:820px}
+.about{max-width:880px}
 .about p{font-size:1.2rem;color:var(--ink-soft);max-width:68ch}
 .about p:first-child{color:var(--ink)}
+.about-certificate{margin:36px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.08)}
+.about-certificate img{display:block;width:100%;height:auto;border-radius:12px}
+.about-certificate figcaption{margin-top:14px;padding:0 6px 4px;color:var(--ink-soft);font-size:.98rem}
 
 /* mission vision */
 .mv{background:var(--sky)}
@@ -230,6 +234,7 @@ dialog::backdrop{background:rgba(5,25,27,.65)}
         <li><a href="#about">About Us</a></li>
         <li><a href="#mission">Mission &amp; Vision</a></li>
         <li><a href="#advertisement">Advertisement</a></li>
+        <li><a href="#pitch">Pitch Video</a></li>
         <li><a href="#activities">Activities &amp; Projects</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -272,10 +277,29 @@ dialog::backdrop{background:rgba(5,25,27,.65)}
     </div>
   </section>
 
+  <section class="video-showcase pitch" id="pitch" aria-labelledby="pitchTitle">
+    <div class="wrap">
+      <h2 id="pitchTitle">Our pitch video</h2>
+      <p class="lead" style="margin-top:14px">Watch our full pitch on how E.A.S.T Co. helps small poultry farms grade and track eggs.</p>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" aria-label="E.A.S.T Co. pitch video">
+          <source src="./EASTCo-Pitch.mp4" type="video/mp4">
+          Your browser does not support HTML5 video. Please use the video link below.
+        </video>
+      </div>
+      <p class="video-caption"><a href="./EASTCo-Pitch.mp4" target="_blank" rel="noopener noreferrer">Open or download the E.A.S.T Co. pitch video</a></p>
+    </div>
+  </section>
+
   <section id="about">
     <div class="wrap about">
       <h2 id="aboutTitle"></h2>
       <div id="aboutText" style="margin-top:24px"></div>
+      <figure class="about-certificate">
+        <span class="tag">Recognition</span>
+        <img src="./EASTCo-Certificate.jpg" alt="Certificate of Recognition awarded to E.A.S.T Company for Best Problem-Solution Fit at Techno Fair 2026, presented by Batangas State University on December 13, 2026." loading="lazy">
+        <figcaption>E.A.S.T Company received the <strong>Best Problem-Solution Fit</strong> award at Techno Fair 2026, held on December 13, 2026 at Batangas State University ARASOF-Nasugbu.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -411,10 +435,10 @@ const CONTENT = {
     {
       tag: "Activity",
       title: "Video Pitch",
-      summary: "Open the document.",
-      text: "Select the button below to open the Video Pitch file on Google Drive.",
+      summary: "Watch the pitch video.",
+      text: "Select the button below to watch the E.A.S.T Co. pitch video.",
       points: [],
-      url: "https://drive.google.com/drive/mobile/folders/1ZNe85npNDxpXXM6qeVzQujM9ogOJKO4M?usp=sharing&fbclid=IwY2xjawVOun5leHRuA2FlbQIxMQBwZG9mA3NydGMGYXBwX2lkDzI3NTI1NDY5MjU5ODI3OQABHqOBuGgq22tlqAGok9pWoQ-xZnPgq8zaGrhOJFOGSGwCL-5XXqkUhRGLOXjO_aem_YIHtqYBIqDMttu_26KKPeQ"
+      url: "./EASTCo-Pitch.mp4"
     },
     {
       tag: "Activity",
