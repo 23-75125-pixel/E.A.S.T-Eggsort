@@ -322,6 +322,8 @@ body.menu-open{overflow:hidden}
   .floor-plan .avatar-name{font-size:12px}
   .floor-plan .bubble-speaker{font-size:14px}
   .floor-plan #floorLine{font-size:13px}
+  #avatarLira .avatar-nameplate{transform:translateX(-20px)}
+  #avatarJomhar .avatar-nameplate{transform:translateX(20px)}
 }
 
 /* ---------- about ---------- */
@@ -814,7 +816,7 @@ body.menu-open{overflow:hidden}
           <g id="avatarJhon" class="avatar" transform="translate(560 385)"><circle class="avatar-shadow" cy="3" r="20"/><g class="avatar-head"><circle class="face-ring" r="18"/><image href="assets/team/jhon-paulo-boiser.jpg" x="-16" y="-16" width="32" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#headJhon)"/></g><g class="avatar-nameplate"><rect class="avatar-tag-bg" x="-35" y="23" width="70" height="18" rx="9"/><text class="avatar-name" x="0" y="36">Jhon</text></g></g>
           <g id="avatarJomhar" class="avatar" transform="translate(135 355)"><circle class="avatar-shadow" cy="3" r="20"/><g class="avatar-head"><circle class="face-ring" r="18"/><image href="assets/team/jomhar-condicion.jpg" x="-16" y="-16" width="32" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#headJomhar)"/></g><g class="avatar-nameplate"><rect class="avatar-tag-bg" x="-35" y="23" width="70" height="18" rx="9"/><text class="avatar-name" x="0" y="36">Jomhar</text></g></g>
           <g id="avatarEloisa" class="avatar" transform="translate(640 135)"><circle class="avatar-shadow" cy="3" r="20"/><g class="avatar-head"><circle class="face-ring" r="18"/><image href="assets/team/eloisa-joyce-creencia.jpg" x="-16" y="-16" width="32" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#headEloisa)"/></g><g class="avatar-nameplate"><rect class="avatar-tag-bg" x="-35" y="23" width="70" height="18" rx="9"/><text class="avatar-name" x="0" y="36">Eloisa</text></g></g>
-          <g id="floorBubble" class="bubble"><path d="M10 0H280Q290 0 290 10V47Q290 57 280 57H155L145 70 147 57H10Q0 57 0 47V10Q0 0 10 0Z" fill="#fff" stroke="#0f4c4f" stroke-width="1.5"/><text id="floorSpeaker" x="12" y="19" class="bubble-speaker"></text><text id="floorLine" x="12" y="39" class="bubble-line"></text></g>
+          <g id="floorBubble" class="bubble"><path d="M10 0H280Q290 0 290 10V72Q290 82 280 82H155L145 95 147 82H10Q0 82 0 72V10Q0 0 10 0Z" fill="#fff" stroke="#0f4c4f" stroke-width="1.5"/><text id="floorSpeaker" x="12" y="19" class="bubble-speaker"></text><text id="floorLine" x="12" y="39" class="bubble-line"></text></g>
         </svg>
         </div>
       </div>
@@ -1402,9 +1404,23 @@ body.menu-open{overflow:hidden}
         var speaker = speech[0], point = currentPoints[speaker];
         document.getElementById(floorPeople[speaker].id).classList.add('is-speaking');
         document.getElementById('floorSpeaker').textContent = speech[0].charAt(0).toUpperCase() + speech[0].slice(1);
-        document.getElementById('floorLine').textContent = speech[3];
+        var floorLine = document.getElementById('floorLine');
+        while (floorLine.firstChild) floorLine.removeChild(floorLine.firstChild);
+        var words = speech[3].split(/\s+/), lines = [''], maxChars = 30;
+        words.forEach(function (word) {
+          var last = lines.length - 1;
+          if ((lines[last] + ' ' + word).trim().length > maxChars && lines[last]) lines.push(word);
+          else lines[last] = (lines[last] + ' ' + word).trim();
+        });
+        lines.slice(0, 3).forEach(function (line, index) {
+          var tspan = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+          tspan.setAttribute('x', '12');
+          if (index) tspan.setAttribute('dy', '15');
+          tspan.textContent = line;
+          floorLine.appendChild(tspan);
+        });
         var bubbleX = Math.max(12, Math.min(490, point.x - 145));
-        var bubbleY = Math.max(20, Math.min(430, point.y - 130));
+        var bubbleY = Math.max(20, Math.min(410, point.y - 165));
         floorBubble.setAttribute('transform', 'translate(' + bubbleX.toFixed(1) + ' ' + bubbleY.toFixed(1) + ')');
         floorBubble.classList.add('is-speaking');
       } else floorBubble.classList.remove('is-speaking');
