@@ -845,7 +845,6 @@ body.menu-open{overflow:hidden}
   <source src="./backgroundmusic.mp3" type="audio/mpeg">
 </audio>
 <audio id="buttonClickSound" preload="auto"><source src="./tapbuttonclick.mp3" type="audio/mpeg"></audio>
-<audio id="scrollSound" preload="auto" loop><source src="./scroll.mp3" type="audio/mpeg"></audio>
 
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
@@ -1388,8 +1387,6 @@ body.menu-open{overflow:hidden}
   var musicDuckTimeout;
   var backgroundMusic = document.getElementById('backgroundMusic');
   var buttonClickSound = document.getElementById('buttonClickSound');
-  var scrollSound = document.getElementById('scrollSound');
-  scrollSound.volume = 1;
   buttonClickSound.volume = 0.85;
   var backgroundMusicVolume = 0.07;
   backgroundMusic.volume = backgroundMusicVolume;
@@ -1444,23 +1441,6 @@ body.menu-open{overflow:hidden}
       if (playback && typeof playback.catch === 'function') playback.catch(function () {});
     } catch (error) { /* Sound is a progressive enhancement; navigation still works. */ }
   }
-  var lastScrollSoundY = window.scrollY;
-  var scrollSoundStopTimer;
-  function playScrollSound() {
-    if (window.scrollY === lastScrollSoundY) return;
-    lastScrollSoundY = window.scrollY;
-    window.clearTimeout(scrollSoundStopTimer);
-    if (scrollSound.paused) {
-      scrollSound.currentTime = 0;
-      var playback = scrollSound.play();
-      if (playback && typeof playback.catch === 'function') playback.catch(function () {});
-    }
-    scrollSoundStopTimer = window.setTimeout(function () {
-      scrollSound.pause();
-      scrollSound.currentTime = 0;
-    }, 320);
-  }
-  window.addEventListener('scroll', playScrollSound, { passive: true });
   function duckBackgroundMusic() {
     if (isAnyVideoPlaying()) return;
     window.clearTimeout(musicDuckTimeout);
